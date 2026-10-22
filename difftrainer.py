@@ -1710,7 +1710,15 @@ class App(ctk.CTk):
         os.chdir(main_path)
         os.chdir("DiffSinger")
         os.environ["PYTHONPATH"] = "."
-
+        if not self.aco_folder_dir:
+            print("No acoustic selected")
+            return
+        if not self.var_folder_dir:
+            print("No variance selected")
+            return
+        if not self.ou_export_location:
+            print("No save location selected")
+            return
         basicexport.run_OU_config(ou_name_var=ou_name_var, ou_export_location=self.ou_export_location, aco_folder_dir=self.aco_folder_dir, var_folder_dir=self.var_folder_dir, vocoder_onnx=self.vocoder_onnx, autodsdictvar=autodsdictvar)
 
 
@@ -1718,7 +1726,15 @@ class App(ctk.CTk):
         os.chdir(main_path)
         os.chdir("DiffSinger")
         os.environ["PYTHONPATH"] = "."
-
+        if not self.aco_folder_dir:
+            print("No acoustic selected")
+            return
+        if not self.dur_folder_dir:
+            print("No duration selected")
+            return
+        if not self.ou_export_location:
+            print("No save location selected")
+            return
         advexport.run_adv_config(ou_name_var2=ou_name_var2, ou_export_location=self.ou_export_location, aco_folder_dir=self.aco_folder_dir, dur_folder_dir=self.dur_folder_dir, var_folder_dir=self.var_folder_dir, pitch_folder_dir=self.pitch_folder_dir, vocoder_onnx=self.vocoder_onnx, autodsdictvar2=autodsdictvar2)
 
 

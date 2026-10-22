@@ -33,6 +33,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                     else: pass
                 except Exception as e:
                     print(f"Error creating directories: {e}")
+                    raise
                 try:
                     if os.path.exists(os.path.join(var_folder_onnx, "pitch.onnx")):
                         os.makedirs(dspitch)
@@ -51,6 +52,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                 file.write("portrait_opacity: 0.45\n")
         except Exception as e:
             print(f"Error creating directories: {e}")
+            raise
         print("\nmoving core files...")
 
         try:
@@ -62,6 +64,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
 
         except Exception as e:
             print(f"Error moving core files: {e}")
+            raise
 
         print("\nmoving acoustic embeds...")
         try:
@@ -78,6 +81,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                     acoustic_color_suffix.append(acoustic_emb)
         except Exception as e:
                     print(f"Error moving acoustic embeds: {e}")
+                    raise
 
 
         print("\nmoving variance files...")
@@ -107,6 +111,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                     variance_color_suffix.append(variance_emb)
         except Exception as e:
             print(f"Error moving variance files: {e}")
+            raise
 
         print("writing main configs...")
         try:
@@ -134,6 +139,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                 yaml.dump(dsconfig_data, config, sort_keys=False)
         except Exception as e:
                     print(f"Error writing OU main configs: {e}")
+                    raise
 
         print("writing sub-configs...")
         try:
@@ -198,6 +204,7 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                     print("No variance selected")
             except Exception as e:
                 print(f"Error editing variance config: {e}")
+                raise
 
             try:
                 if os.path.exists(os.path.join(var_folder_onnx, "pitch.onnx")): #if no pitch, skips this section
@@ -224,8 +231,10 @@ def run_OU_config(ou_name_var, ou_export_location, aco_folder_dir, var_folder_di
                     print("No pitch selected")
             except Exception as e:
                 print(f"Error editing pitch config: {e}")
+                raise
         except Exception as e:
             print(f"Error editing sub-configs: {e}")
+            raise
 
         if vocoder_onnx:
             print("making dsvocoder directory and necessary files...")
