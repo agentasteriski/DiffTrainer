@@ -34,8 +34,7 @@ def drop_speakers(ckpt_save_dir, dropspk):
     dropspk_string = dropspk.get()
     droppath = os.path.join(ckpt_save_dir, "model_ckpt_steps_1.ckpt")
     cmdstage = [realpython, 'scripts/drop_spk.py', todrop, droppath, "--drop", dropspk_string, "--fill", "zeros", "--overwrite"]
-    drop_command = " ".join(cmdstage)
-    return drop_command
+    return cmdstage
 
 def prep_onnx_export(ckpt_save_dir):
     onnx_folder_dir = os.path.join(ckpt_save_dir, "onnx")
@@ -106,8 +105,8 @@ def writecmd(ckpt_save_dir, expselect, drop_on):
         cmdstage.append('--out')
         cmdstage.append(onnx_folder_abs)
 
-    command = " ".join(cmdstage)
-    return command
+
+    return cmdstage
     #run_cmdB(command)
 
 

@@ -1000,8 +1000,7 @@ class App(ctk.CTk):
                             if os.path.isdir(speaker_path):
                                 print(f"running SOME on {speaker}")
                                 cmdstage = [realpython, "SOME/batch_infer.py", "--model", "DiffSinger/checkpoints/SOME/0119_continuous256_5spk/model_ckpt_steps_100000_simplified.ckpt", "--dataset", speaker_path, "--overwrite"]
-                                command2 = " ".join(cmdstage)
-                                subprocess.run(command2, check=True, shell=True)
+                                subprocess.run(cmdstage, check=True)
                                 if convertds == True:
                                     #print("should make .ds")
                                     speaker_wavs = os.path.join(speaker_path, "wavs")
@@ -1035,8 +1034,7 @@ class App(ctk.CTk):
                             if os.path.isdir(speaker_path):
                                 print(f"running SOME on {speaker}")
                                 cmdstage = [realpython, "SOME/batch_infer.py", "--model", "DiffSinger/checkpoints/SOME/0119_continuous256_5spk/model_ckpt_steps_100000_simplified.ckpt", "--dataset", speaker_path, "--overwrite"]
-                                command2 = " ".join(cmdstage)
-                                subprocess.run(command2, check=True, shell=True)
+                                subprocess.run(cmdstage, check=True)
                                 if convertds == True:
                                     #print("should make .ds")
                                     speaker_wavs = os.path.join(speaker_path, "wavs")
@@ -1650,12 +1648,12 @@ class App(ctk.CTk):
             if drop_on.get() == "on":
                 drop_command = onnxexport.drop_speakers(ckpt_save_dir, dropspk)
                 print("Dropping speakers", dropspk.get())
-                try: subprocess.run(drop_command, check=True, shell=True)
+                try: subprocess.run(drop_command, check=True)
                 except: 
                     print("Error dropping speakers")
             onnxexport.prep_onnx_export(ckpt_save_dir)
             command = onnxexport.writecmd(ckpt_save_dir, expselect, drop_on)
-            try: subprocess.run(command, check=True, shell=True)
+            try: subprocess.run(command, check=True)
             except: 
                 print("Error exporting onnx")
             onnxexport.onnx_cleanup(ckpt_save_dir)
@@ -1671,12 +1669,12 @@ class App(ctk.CTk):
             if drop_on2.get() == "on":
                 drop_command = onnxexport.drop_speakers(ckpt_save_dir, dropspk2)
                 print("Dropping speakers", dropspk2.get())
-                try: subprocess.run(drop_command, check=True, shell=True)
+                try: subprocess.run(drop_command, check=True)
                 except: 
                     print("Error dropping speakers")
             onnxexport.prep_onnx_export(ckpt_save_dir)
             command = onnxexport.writecmd(ckpt_save_dir, expselect2, drop_on2)
-            try: subprocess.run(command, check=True, shell=True)
+            try: subprocess.run(command, check=True)
             except: 
                 print("Error exporting onnx")
             onnxexport.onnx_cleanup(ckpt_save_dir)
