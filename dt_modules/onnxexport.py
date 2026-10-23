@@ -136,7 +136,7 @@ def onnx_cleanup(ckpt_save_dir):
             os.rename(wronnx_path, rightnnx_path)
     nameList = os.listdir(onnx_folder_dir)
     for fileName in nameList:
-        if fileName == prefix:
+        if fileName == prefix + ".onnx":
             continue
         fullname = os.path.join(onnx_folder_dir, fileName)
         rename=fileName.removeprefix(prefix + ".")

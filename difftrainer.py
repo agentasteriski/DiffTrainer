@@ -1,6 +1,6 @@
 import zipfile, shutil, csv, json, yaml, random, subprocess, os, requests, re, webbrowser, sys, threading, torch
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog
 import customtkinter as ctk
 from pathlib import Path
 from PIL import Image, ImageTk
@@ -83,7 +83,7 @@ font_tw = 'Noto Sans TC'
 #makes phoneme lists look better
 class PhonemeGroups(list):
     pass
-def phoneme_groups_representer(dumper, data):
+def phoneme_groups_representer(dumper, data): #for merged phonemes: each group gets a new line, but the group is in brackets
     items = []
     for group in data:
         inner_node = dumper.represent_sequence('tag:yaml.org,2002:seq', group, flow_style=True)
@@ -92,7 +92,7 @@ def phoneme_groups_representer(dumper, data):
 yaml.add_representer(PhonemeGroups, phoneme_groups_representer)
 class List(list):
     pass
-def extra_representer(dumper, data):
+def extra_representer(dumper, data): #used for extra phonemes rn but can be more general, just puts the whole list in brackets since the overall default is using separate lines
     return dumper.represent_sequence('tag:yaml.org,2002:seq', data, flow_style=True)
 yaml.add_representer(List, extra_representer)
 
@@ -807,12 +807,12 @@ class App(ctk.CTk):
 
         if os.path.exists(ds_path):
             if ds_commit > local_date:
-                user_response = messagebox.askyesno(self.L('update_available1'), self.L('update_available2'))
-                if not user_response:
+                user_response = CTkMessagebox(title=self.L('update_available1'), message=self.L('update_available2'), icon="question", option_1="Yes", option_2="No", font=self.font)
+                if user_response.get() != "Yes":
                     return
             else:
-                user_response = messagebox.askyesno(self.L('update_not_available1'), self.L('update_not_available2'))
-                if not user_response:
+                user_response = CTkMessagebox(title=self.L('update_not_available1'), message=self.L('update_not_available2'), icon="question", option_1="Yes", option_2="No", font=self.font)
+                if user_response.get() != "Yes":
                     return
 
             if os.path.exists("DiffSinger"):
@@ -1137,13 +1137,13 @@ class App(ctk.CTk):
         #adding checks lmao make sure they select them
         config_check = trainselect.get()
         if not config_check:
-            messagebox.showinfo("Required", "Please select a config type")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("plsselect1"), icon="cancel", font=self.font)
             return
         if not data_folder:
-            messagebox.showinfo("Required", "Please select a folder containing data folder(s)")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("plsselect2"), icon="cancel", font=self.font)
             return
         if not ckpt_save_dir:
-            messagebox.showinfo("Required", "Please select a save directory")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("plsselect3"), icon="cancel", font=self.font)
             return
         print("writing config...")
 
@@ -1711,13 +1711,13 @@ class App(ctk.CTk):
         os.chdir("DiffSinger")
         os.environ["PYTHONPATH"] = "."
         if not self.aco_folder_dir:
-            print("No acoustic selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("noaco"), icon="cancel", font=self.font)
             return
         if not self.var_folder_dir:
-            print("No variance selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("novar"), icon="cancel", font=self.font)
             return
         if not self.ou_export_location:
-            print("No save location selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("nosave"), icon="cancel", font=self.font)
             return
         basicexport.run_OU_config(ou_name_var=ou_name_var, ou_export_location=self.ou_export_location, aco_folder_dir=self.aco_folder_dir, var_folder_dir=self.var_folder_dir, vocoder_onnx=self.vocoder_onnx, autodsdictvar=autodsdictvar)
 
@@ -1727,13 +1727,13 @@ class App(ctk.CTk):
         os.chdir("DiffSinger")
         os.environ["PYTHONPATH"] = "."
         if not self.aco_folder_dir:
-            print("No acoustic selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("noaco"), icon="cancel", font=self.font)
             return
         if not self.dur_folder_dir:
-            print("No duration selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("nodur"), icon="cancel", font=self.font)
             return
         if not self.ou_export_location:
-            print("No save location selected")
+            CTkMessagebox(title=self.L("inforequired"), message=self.L("nosave"), icon="cancel", font=self.font)
             return
         advexport.run_adv_config(ou_name_var2=ou_name_var2, ou_export_location=self.ou_export_location, aco_folder_dir=self.aco_folder_dir, dur_folder_dir=self.dur_folder_dir, var_folder_dir=self.var_folder_dir, pitch_folder_dir=self.pitch_folder_dir, vocoder_onnx=self.vocoder_onnx, autodsdictvar2=autodsdictvar2)
 
