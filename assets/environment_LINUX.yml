@@ -20,6 +20,8 @@ dependencies:
   - tensorboard
   - tensorboardX
   - torchmetrics
+  - pyworld=0.3.4
+  - "librosa<0.10.0"
   - pip
   - pip:
     - customtkinter
@@ -30,9 +32,7 @@ dependencies:
     - mido
     - plyer
     - "einops==0.6.1"
-    - "librosa<0.10.0"
     - "lightning~=2.3.0"
     - MonkeyType>=23.3.0
     - "onnxsim>=0.6.5"
     - praat-parselmouth==0.4.3
-    - pyworld==0.3.4

@@ -19,8 +19,8 @@ from dt_modules import onnxexport, basicexport, advexport, liteconvert, corpus_s
 main_path = os.path.dirname(__file__)
 ds_path = os.path.join(main_path, "DiffSinger")
 realpython = sys.executable
-version = "0.4.12"
-releasedate = "10/20/26"
+version = "0.4.13"
+releasedate = "12/18/26"
 
 #after the de-Condaing the only one that gets used is the Linux check but I'm leaving the others for now
 def is_linux():
